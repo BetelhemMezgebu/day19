@@ -1,4 +1,7 @@
-// Select elements once
+// ==========================================
+// SELECT ELEMENTS ONCE
+// ==========================================
+
 const form = document.querySelector("#add-form");
 const nameInput = document.querySelector("#name");
 const priceInput = document.querySelector("#price");
@@ -7,106 +10,172 @@ const totalEl = document.querySelector("#total");
 const message = document.querySelector("#message");
 const title = document.querySelector("#title");
 
-// Exercise 1
+
+// ==========================================
+// EXERCISE 1
+// textContent + classList.toggle()
+// ==========================================
+
 title.textContent = "Addis Market Shopping List";
 title.classList.toggle("market-title");
 
 
-// Exercise 2
+// ==========================================
+// EXERCISE 2
+// createElement() + append()
+// ==========================================
+
 const cities = ["Addis Ababa", "Bahir Dar", "Hawassa"];
+
+const cityHeading = document.createElement("h3");
+cityHeading.textContent = "Ethiopian Cities";
 
 const cityList = document.createElement("ul");
 
 cities.forEach((city) => {
   const li = document.createElement("li");
+
   li.textContent = city;
+
   cityList.append(li);
 });
 
-document.body.append(cityList);
+document.body.append(cityHeading, cityList);
 
 
-// Exercise 3
-const button = document.createElement("button");
-button.textContent = "Test Event";
+// ==========================================
+// EXERCISE 3
+// event.target + event bubbling
+// ==========================================
 
 const buttonDiv = document.createElement("div");
+const button = document.createElement("button");
+
+button.textContent = "Test Event";
+button.type = "button";
 
 button.addEventListener("click", (event) => {
-  console.log("Button target:", event.target);
+  console.log("Button listener");
+  console.log("event.target:", event.target);
 });
 
 buttonDiv.addEventListener("click", (event) => {
-  console.log("Div received the event:", event.target);
+  console.log("Div listener - event bubbled!");
+  console.log("event.target:", event.target);
 });
 
 buttonDiv.append(button);
 document.body.append(buttonDiv);
 
 
-// Exercise 4 + Project delete/toggle
+// ==========================================
+// EXERCISE 4 + PROJECT
+// EVENT DELEGATION
+// ==========================================
+
+// Only ONE click listener is attached to the list.
 list.addEventListener("click", (event) => {
 
-  // Delete item
+  // DELETE ITEM
   if (event.target.matches(".del")) {
-    event.target.closest("li").remove();
-    updateTotal();
-  }
 
-  // Toggle bought state
-  else if (event.target.closest("li")) {
     const row = event.target.closest("li");
 
-    if (!event.target.matches(".del")) {
-      row.classList.toggle("bought");
+    if (row) {
+      row.remove();
+      updateTotal();
     }
+
+    return;
+  }
+
+  // TOGGLE BOUGHT STATE
+  const row = event.target.closest("li");
+
+  if (row) {
+    row.classList.toggle("bought");
   }
 });
 
 
-// Exercise 5 + Project add item
+// ==========================================
+// EXERCISE 5 + PROJECT
+// FORM SUBMISSION
+// ==========================================
+
 form.addEventListener("submit", (event) => {
+
+  // Stop the page from reloading.
   event.preventDefault();
 
+  // Read the input values.
   const itemName = nameInput.value.trim();
   const itemPrice = Number(priceInput.value);
 
-  // Validate fields
-  if (!itemName || !itemPrice) {
-    message.textContent = "Please enter both item name and price.";
+  // Validate item name.
+  if (!itemName) {
+    message.textContent = "Please enter an item name.";
+    nameInput.focus();
     return;
   }
 
+  // Validate price.
+  if (!Number.isFinite(itemPrice) || itemPrice <= 0) {
+    message.textContent = "Please enter a valid price greater than 0.";
+    priceInput.focus();
+    return;
+  }
+
+  // Clear error message.
   message.textContent = "";
 
+  // Create and add the item.
   addRow(itemName, itemPrice);
 
+  // Clear the form.
   form.reset();
 
+  // Update the total.
   updateTotal();
 });
 
 
-// Create a new shopping-list row
+// ==========================================
+// CREATE SHOPPING LIST ROW
+// ==========================================
+
 function addRow(name, price) {
 
+  // Create the list item.
   const li = document.createElement("li");
 
-  const itemText = document.createElement("span");
-  itemText.textContent = `${name} - ${price} ETB`;
+  // Store the price on the row.
+  li.dataset.price = price;
 
+  // Create item text.
+  const itemText = document.createElement("span");
+
+  itemText.textContent = `${name} - ${price.toFixed(2)} ETB`;
+
+  // Create delete button.
   const deleteButton = document.createElement("button");
+
+  deleteButton.type = "button";
   deleteButton.textContent = "Delete";
   deleteButton.classList.add("del");
 
-  li.append(itemText);
-  li.append(deleteButton);
+  // Add elements to the row.
+  li.append(itemText, deleteButton);
 
+  // Add row to the shopping list.
   list.append(li);
 }
 
 
-// Calculate total
+// ==========================================
+// CALCULATE RUNNING TOTAL
+// ==========================================
+
 function updateTotal() {
 
   let total = 0;
@@ -115,14 +184,10 @@ function updateTotal() {
 
   items.forEach((item) => {
 
-    const text = item.querySelector("span").textContent;
-
-    const price = Number(
-      text.split("-")[1].replace("ETB", "").trim()
-    );
+    const price = Number(item.dataset.price);
 
     total += price;
   });
 
-  totalEl.textContent = total;
+  totalEl.textContent = total.toFixed(2);
 }

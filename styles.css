@@ -4,43 +4,70 @@ body {
   margin: 40px auto;
   padding: 20px;
   background: #f5f5f5;
+  color: #222;
 }
 
 h1 {
   text-align: center;
+  margin-bottom: 25px;
 }
 
 .market {
   background: white;
-  padding: 20px;
+  padding: 25px;
   border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
 form {
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+label {
+  font-weight: bold;
+  width: 100%;
 }
 
 input {
   padding: 10px;
   flex: 1;
+  min-width: 150px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
 }
 
 button {
   padding: 10px 15px;
   cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+form button {
+  background: #222;
+  color: white;
+}
+
+form button:hover {
+  background: #444;
 }
 
 #list {
   list-style: none;
   padding: 0;
+  margin-top: 20px;
 }
 
 #list li {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   padding: 12px;
   margin-bottom: 8px;
   background: #eee;
@@ -48,18 +75,29 @@ button {
   cursor: pointer;
 }
 
+/* Bought state */
 #list li.bought {
   text-decoration: line-through;
   opacity: 0.5;
 }
 
+/* Delete button */
 .del {
   background: #d9534f;
   color: white;
-  border: none;
   padding: 6px 10px;
+}
+
+.del:hover {
+  background: #c9302c;
 }
 
 #message {
   color: red;
+  min-height: 20px;
+}
+
+h3 {
+  text-align: right;
+  margin-top: 20px;
 }
